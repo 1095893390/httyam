@@ -370,6 +370,14 @@
                 "action": "hijack-dns"
             },
             {
+                "process_name": [
+                    "audiorelay-backend.exe",
+                    "AudioRelay.exe"
+                ],
+                "action": "route",
+                "outbound": "direct"
+            },
+            {
                 "ip_cidr": [
                     "100.64.0.0/10",
                     "192.168.31.0/24",
