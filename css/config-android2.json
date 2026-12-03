@@ -243,7 +243,6 @@
             "username": "mason",
             "password": "smxmm1314",
             "insecure_concurrency": 0,
-            "udp_over_tcp": true,
             "tls": {
                 "enabled": true,
                 "server_name": "kidko.speedtestwget.xyz"
@@ -257,7 +256,6 @@
             "username": "mason",
             "password": "smxmm1314",
             "insecure_concurrency": 0,
-            "udp_over_tcp": true,
             "tls": {
                 "enabled": true,
                 "server_name": "kidkoo.speedtestwget.xyz"
@@ -272,7 +270,6 @@
             "username": "mason",
             "password": "smxmm1314",
             "insecure_concurrency": 0,
-            "udp_over_tcp": true,
             "tls": {
                 "enabled": true,
                 "server_name": "kidkoo.speedtestwget.xyz"
