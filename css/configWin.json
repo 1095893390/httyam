@@ -18,13 +18,19 @@
             "accept_routes": true
         }
     ],
-    "experimental": {
-        "clash_api": {
-            "external_controller": "0.0.0.0:9095",
+    "services": [
+        {
+            "type": "api",
+            "listen": "0.0.0.0",
+            "listen_port": 9095,
             "secret": "smxmm1314",
-            "default_mode": "rule",
-			"access_control_allow_private_network": true
-        },
+            "access_control_allow_private_network": true,
+            "dashboard": {
+                "enabled": false
+            }
+        }
+    ],
+    "experimental": {
         "cache_file": {
             "enabled": true,
             "path": "cache.db",
@@ -67,9 +73,7 @@
                 ],
                 "action": "predefined",
                 "rcode": "NOERROR",
-                "answer": [
-
-                ]
+                "answer": []
             },
             {
                 "domain_suffix": [
@@ -86,16 +90,6 @@
                 "answer": [
                     "dns.cloudflare.com. IN A 1.1.1.1"
                 ]
-            },
-            {
-                "clash_mode": "direct",
-                "action": "route",
-                "server": "local-dns"
-            },
-            {
-                "clash_mode": "global",
-                "action": "route",
-                "server": "remote-dns"
             },
             {
                 "process_name": [
@@ -157,7 +151,7 @@
         {
             "type": "tun",
             "address": "172.19.0.3/24",
-            "mtu": 1400,
+            "mtu": 1200,
             "auto_route": true,
             "strict_route": true,
             "stack": "system"
@@ -185,21 +179,23 @@
         {
             "tag": "Proxy",
             "outbounds": [
-                "naive-VmissUS",
-                "naive-VmissUS-detour",
-                "naive-hostUS",
+                "VmissUS-Tcp",
+                "VmissUS-TcpDetour",
+                "VmissUS-TuicDetour",
+                "YYUS-Tcp",
+                "YYUS-Tuic",
                 "direct",
                 "block"
             ],
-            "default": "naive-VmissUS",
+            "default": "VmissUS-Tcp",
             "interrupt_exist_connections": true,
             "type": "selector"
         },
         {
             "tag": "Adobe",
             "outbounds": [
-                "naive-hostUS",
-                "naive-VmissUS",
+                "VmissUS-Tcp",
+                "YYUS-Tcp",
                 "direct",
                 "block"
             ],
@@ -217,7 +213,7 @@
         },
         {
             "type": "naive",
-            "tag": "naive-hostUS",
+            "tag": "YYUS-Tcp",
             "server": "154.40.34.140",
             "server_port": 443,
             "username": "mason",
@@ -230,21 +226,23 @@
         },
         {
             "type": "naive",
-            "tag": "naive-VmissUS-detour",
-            "server": "38.47.116.71",
+            "tag": "YYUS-Tuic",
+            "server": "154.40.34.140",
             "server_port": 443,
             "username": "mason",
             "password": "smxmm1314",
             "insecure_concurrency": 0,
+            "quic": true,
+            "quic_congestion_control": "bbr2",
+            "quic_session_receive_window": "15 MB",
             "tls": {
                 "enabled": true,
-                "server_name": "kidkoo.speedtestwget.xyz"
-            },
-            "detour": "naive-hostUS"
+                "server_name": "kidko.speedtestwget.xyz"
+            }
         },
         {
             "type": "naive",
-            "tag": "naive-VmissUS",
+            "tag": "VmissUS-Tcp",
             "server": "38.47.116.71",
             "server_port": 443,
             "username": "mason",
@@ -254,6 +252,34 @@
                 "enabled": true,
                 "server_name": "kidkoo.speedtestwget.xyz"
             }
+        },
+        {
+            "type": "naive",
+            "tag": "VmissUS-TcpDetour",
+            "server": "38.47.116.71",
+            "server_port": 443,
+            "username": "mason",
+            "password": "smxmm1314",
+            "insecure_concurrency": 0,
+            "tls": {
+                "enabled": true,
+                "server_name": "kidkoo.speedtestwget.xyz"
+            },
+            "detour": "YYUS-Tcp"
+        },
+        {
+            "type": "naive",
+            "tag": "VmissUS-TuicDetour",
+            "server": "38.47.116.71",
+            "server_port": 443,
+            "username": "mason",
+            "password": "smxmm1314",
+            "insecure_concurrency": 0,
+            "tls": {
+                "enabled": true,
+                "server_name": "kidkoo.speedtestwget.xyz"
+            },
+            "detour": "YYUS-Tuic"
         }
     ],
     "route": {
@@ -400,16 +426,6 @@
                 ],
                 "action": "route",
                 "outbound": "Adobe"
-            },
-            {
-                "clash_mode": "direct",
-                "action": "route",
-                "outbound": "direct"
-            },
-            {
-                "clash_mode": "global",
-                "action": "route",
-                "outbound": "Proxy"
             },
             {
                 "process_name": [

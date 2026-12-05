@@ -205,21 +205,21 @@
         {
             "tag": "Proxy",
             "outbounds": [
-                "naive-VmissUS",
-                "naive-VmissUS-detour",
-                "naive-hostUS",
+                "VmissUS-Tcp",
+                "VmissUS-TcpDetour",
+                "YYUS-Tcp",
                 "direct",
                 "block"
             ],
-            "default": "naive-VmissUS",
+            "default": "VmissUS-Tcp",
             "interrupt_exist_connections": true,
             "type": "selector"
         },
         {
             "tag": "Adobe",
             "outbounds": [
-                "naive-hostUS",
-                "naive-VmissUS",
+                "VmissUS-Tcp",
+                "YYUS-Tcp",
                 "direct",
                 "block"
             ],
@@ -237,7 +237,7 @@
         },
         {
             "type": "naive",
-            "tag": "naive-hostUS",
+            "tag": "YYUS-Tcp",
             "server": "154.40.34.140",
             "server_port": 443,
             "username": "mason",
@@ -250,7 +250,7 @@
         },
         {
             "type": "naive",
-            "tag": "naive-VmissUS-detour",
+            "tag": "VmissUS-TcpDetour",
             "server": "38.47.116.71",
             "server_port": 443,
             "username": "mason",
@@ -260,11 +260,11 @@
                 "enabled": true,
                 "server_name": "kidkoo.speedtestwget.xyz"
             },
-            "detour": "naive-hostUS"
+            "detour": "YYUS-Tcp"
         },
         {
             "type": "naive",
-            "tag": "naive-VmissUS",
+            "tag": "VmissUS-Tcp",
             "server": "38.47.116.71",
             "server_port": 443,
             "username": "mason",
