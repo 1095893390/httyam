@@ -7,10 +7,8 @@
     "experimental": {
         "clash_api": {
             "external_controller": "0.0.0.0:9095",
-            "external_ui": "",
-            "external_ui_download_url": "",
-            "external_ui_download_detour": "Proxy",
             "default_mode": "rule",
+			"secret": "smxmm1314",
             "access_control_allow_private_network": true
         },
         "cache_file": {
